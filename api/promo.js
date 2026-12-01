@@ -57,10 +57,16 @@ export default async function handler(req, res) {
     if (action === 'preview') {
       const check = await checkPromoCodeForUser({
         promoCode: body.promoCode,
-        userId: accountId
+        userId: accountId,
+        planId: typeof body.planId === 'string' && body.planId ? body.planId : null
       });
       if (!check.eligible) {
-        return res.status(400).json({ ok: false, code: check.code, error: check.error });
+        return res.status(400).json({
+          ok: false,
+          code: check.code,
+          error: check.error,
+          allowedPlans: check.allowedPlans || null
+        });
       }
       return res.status(200).json({ ok: true, promo: check.promo });
     }

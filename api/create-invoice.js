@@ -55,10 +55,16 @@ export default async function handler(req, res) {
     if (typeof body.promoCode === 'string' && body.promoCode.trim()) {
       const check = await checkPromoCodeForUser({
         promoCode: body.promoCode,
-        userId: accountId
+        userId: accountId,
+        planId: plan.id
       });
       if (!check.eligible) {
-        return res.status(400).json({ ok: false, code: check.code, error: check.error });
+        return res.status(400).json({
+          ok: false,
+          code: check.code,
+          error: check.error,
+          allowedPlans: check.allowedPlans || null
+        });
       }
       if (check.promo.discountPercent >= 100) {
         return res.status(400).json({

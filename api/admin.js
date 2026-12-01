@@ -75,6 +75,7 @@ export default async function handler(req, res) {
         discountPercent: body.discountPercent,
         maxUses: body.maxUses,
         durationHours: body.durationHours,
+        allowedPlans: body.allowedPlans,
         createdBy: `tg_${user.id}`
       });
       if (!created.ok) {

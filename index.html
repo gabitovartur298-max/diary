@@ -824,6 +824,26 @@
                         <div id="plan-rate-12m" class="text-[10px] text-slate-500">~42 ⭐ / 30 дн.</div>
                     </div>
                 </div>
+
+                <!-- Tier 4: Lifetime = 3000 Stars -->
+                <div onclick="selectStarsPlan('lifetime')" id="plan-card-lifetime" class="cursor-pointer rounded-2xl p-3.5 border-2 border-slate-800 bg-slate-950/60 hover:border-slate-700 transition flex items-center justify-between relative">
+                    <span id="plan-badge-lifetime" class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white font-extrabold text-[10px] uppercase tracking-wider shadow">
+                        Навсегда • ∞
+                    </span>
+                    <div class="flex items-center gap-3">
+                        <div class="w-5 h-5 rounded-full border-2 border-slate-600 flex items-center justify-center" id="plan-radio-lifetime"></div>
+                        <div>
+                            <div id="plan-title-lifetime" class="font-bold text-sm text-white">Навсегда (безлимит)</div>
+                            <div id="plan-sub-lifetime" class="text-[11px] text-slate-400">Оплата 1 раз — доступ к PDF навсегда</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="font-extrabold text-sm text-amber-400 flex items-center justify-end gap-1" id="plan-price-lifetime">
+                            <span>3000</span> <span>⭐</span>
+                        </div>
+                        <div id="plan-rate-lifetime" class="text-[10px] text-slate-500">3000 ⭐ разово</div>
+                    </div>
+                </div>
             </div>
 
             <!-- Promo Code Input Box -->
@@ -1047,6 +1067,28 @@
                                     </select>
                                 </div>
                             </div>
+
+                            <div class="sm:col-span-2">
+                                <label class="block text-[11px] text-slate-400 mb-1.5">На какие подписки действует (если ничего не выбрано — действует на все)</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                                    <label class="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 cursor-pointer text-[11px] text-slate-200">
+                                        <input type="checkbox" id="admin-promo-plan-1m" value="1m" class="rounded bg-slate-800 border-slate-600 text-sky-500">
+                                        <span>30 дн. (50 ⭐)</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 cursor-pointer text-[11px] text-slate-200">
+                                        <input type="checkbox" id="admin-promo-plan-6m" value="6m" class="rounded bg-slate-800 border-slate-600 text-sky-500">
+                                        <span>180 дн. (250 ⭐)</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 cursor-pointer text-[11px] text-slate-200">
+                                        <input type="checkbox" id="admin-promo-plan-12m" value="12m" class="rounded bg-slate-800 border-slate-600 text-sky-500">
+                                        <span>360 дн. (500 ⭐)</span>
+                                    </label>
+                                    <label class="flex items-center gap-2 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 cursor-pointer text-[11px] text-slate-200">
+                                        <input type="checkbox" id="admin-promo-plan-lifetime" value="lifetime" class="rounded bg-slate-800 border-slate-600 text-sky-500">
+                                        <span>Навсегда (3000 ⭐)</span>
+                                    </label>
+                                </div>
+                            </div>
                         </div>
 
                         <button type="button" onclick="handleAdminCreatePromo()" id="admin-create-promo-btn" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition active:scale-95">
@@ -1165,7 +1207,7 @@
                 statAvgLabel: "Ср. тяжесть",
                 statTopLabel: "Частый тип",
                 filterAll: "Все",
-                bottomSubStatusFree: "Тарифы: 50 / 250 / 500 ⭐",
+                bottomSubStatusFree: "Тарифы: 50 – 3000 ⭐",
                 bottomSubStatusPro: "PRO Подписка активна ⭐",
                 bottomSubHintFree: "Экспорт PDF для врача",
                 bottomSubHintPro: "Доступ к PDF открыт",
@@ -1186,6 +1228,10 @@
                 plan12mTitle: "360 дней",
                 plan12mSub: "Круглогодичный контроль приступов и симптомов",
                 plan12mRate: "~42 ⭐ / 30 дн.",
+                planLifetimeBadge: "Навсегда • ∞",
+                planLifetimeTitle: "Навсегда (безлимит)",
+                planLifetimeSub: "Оплата 1 раз — доступ к PDF навсегда",
+                planLifetimeRate: "3000 ⭐ разово",
                 payStarsBtnPrefix: "Оплатить",
                 payStarsBtnSuffix: "⭐ Звёзд Telegram",
                 proActiveUntil: "Подписка PRO активна:",
@@ -1331,7 +1377,7 @@
                 statAvgLabel: "Avg Severity",
                 statTopLabel: "Most Frequent",
                 filterAll: "All",
-                bottomSubStatusFree: "Plans: 50 / 250 / 500 ⭐",
+                bottomSubStatusFree: "Plans: 50 – 3000 ⭐",
                 bottomSubStatusPro: "PRO Subscription Active ⭐",
                 bottomSubHintFree: "Unlock Doctor PDF Export",
                 bottomSubHintPro: "Doctor PDF Unlocked",
@@ -1352,6 +1398,10 @@
                 plan12mTitle: "360 Days",
                 plan12mSub: "Year-round seizure, migraine & symptom tracking",
                 plan12mRate: "~42 ⭐ / 30d",
+                planLifetimeBadge: "Lifetime • ∞",
+                planLifetimeTitle: "Lifetime (Unlimited)",
+                planLifetimeSub: "Pay once — permanent access to PDF exports",
+                planLifetimeRate: "3000 ⭐ one-time",
                 payStarsBtnPrefix: "Pay",
                 payStarsBtnSuffix: "⭐ Telegram Stars",
                 proActiveUntil: "PRO Subscription active:",
@@ -1816,10 +1866,12 @@
             { id: "Asia/Kamchatka",      offset: 720,  ru: "Камчатка (UTC+12)", en: "Kamchatka (UTC+12)" }
         ];
 
+        const PLAN_ORDER = ['1m', '6m', '12m', 'lifetime'];
         const STARS_PLANS = {
-            '1m':  { stars: 50,  months: 1,  days: 30,  titleKey: 'plan1mTitle' },
-            '6m':  { stars: 250, months: 6,  days: 180, titleKey: 'plan6mTitle' },
-            '12m': { stars: 500, months: 12, days: 360, titleKey: 'plan12mTitle' }
+            '1m':       { stars: 50,   months: 1,  days: 30,  isLifetime: false, titleKey: 'plan1mTitle' },
+            '6m':       { stars: 250,  months: 6,  days: 180, isLifetime: false, titleKey: 'plan6mTitle' },
+            '12m':      { stars: 500,  months: 12, days: 360, isLifetime: false, titleKey: 'plan12mTitle' },
+            'lifetime': { stars: 3000, months: 0,  days: 0,   isLifetime: true,  titleKey: 'planLifetimeTitle' }
         };
 
         // ============================================================================
@@ -1843,6 +1895,7 @@
             activePromo: null,
             subscription: {
                 active: false,
+                isLifetime: false,
                 planId: null,
                 trialClaimed: false,
                 trialClaimedAtMs: null,
@@ -2902,6 +2955,14 @@
             document.getElementById('plan-title-12m').textContent = t.plan12mTitle;
             document.getElementById('plan-sub-12m').textContent = t.plan12mSub;
             document.getElementById('plan-rate-12m').textContent = t.plan12mRate;
+            const ltBadge = document.getElementById('plan-badge-lifetime');
+            if (ltBadge) ltBadge.textContent = t.planLifetimeBadge;
+            const ltTitle = document.getElementById('plan-title-lifetime');
+            if (ltTitle) ltTitle.textContent = t.planLifetimeTitle;
+            const ltSub = document.getElementById('plan-sub-lifetime');
+            if (ltSub) ltSub.textContent = t.planLifetimeSub;
+            const ltRate = document.getElementById('plan-rate-lifetime');
+            if (ltRate) ltRate.textContent = t.planLifetimeRate;
 
             document.getElementById('pdf-modal-header-title').textContent = t.pdfModalHeader;
             document.getElementById('modal-download-pdf-text').textContent = t.modalDownloadPdf;
@@ -4010,15 +4071,17 @@
             const wasActive = isSubscriptionCurrentlyValid();
             const nowMs = getServerNowMs();
             const expiresAtMs = typeof serverSub.expiresAtMs === 'number' ? serverSub.expiresAtMs : null;
-            const isNowActive = Boolean(serverSub.active && expiresAtMs && expiresAtMs > nowMs);
+            const isLifetime = Boolean(serverSub.isLifetime);
+            const isNowActive = Boolean(serverSub.active && (isLifetime || (expiresAtMs && expiresAtMs > nowMs)));
 
             state.subscription = {
                 active: isNowActive,
-                planId: isNowActive ? (serverSub.planId || null) : null,
+                isLifetime: isNowActive && isLifetime,
+                planId: isNowActive ? (serverSub.planId || (isLifetime ? 'lifetime' : null)) : null,
                 trialClaimed: Boolean(serverSub.trialClaimed),
                 trialClaimedAtMs: serverSub.trialClaimedAtMs || null,
                 startedAtMs: isNowActive ? (serverSub.startedAtMs || null) : null,
-                expiresAtMs: isNowActive ? expiresAtMs : null
+                expiresAtMs: isNowActive && !isLifetime ? expiresAtMs : null
             };
 
             const accountId = state.tgAccountId || resolveTelegramAccountId();
@@ -4077,7 +4140,7 @@
                             if (values[`sub_state_${accountId}`] && !state.subscription.active) {
                                 try {
                                     const cloudSub = JSON.parse(values[`sub_state_${accountId}`]);
-                                    if (cloudSub && cloudSub.expiresAtMs > getServerNowMs()) {
+                                    if (cloudSub && (cloudSub.isLifetime || cloudSub.expiresAtMs > getServerNowMs())) {
                                         state.subscription = {
                                             ...state.subscription,
                                             ...cloudSub,
@@ -4099,11 +4162,15 @@
 
         function getSubscriptionRemainingDays() {
             if (!isSubscriptionCurrentlyValid()) return 0;
+            if (state.subscription.isLifetime) return Infinity;
             const remainingMs = Math.max(0, state.subscription.expiresAtMs - getServerNowMs());
             return Math.max(1, Math.ceil(remainingMs / (24 * 60 * 60 * 1000)));
         }
 
         function formatDaysUnit(days, lang = state.lang) {
+            if (!Number.isFinite(days)) {
+                return lang === 'en' ? 'Forever ∞' : 'Навсегда ∞';
+            }
             if (lang === 'en') {
                 return days === 1 ? '1 day' : `${days} days`;
             }
@@ -4115,17 +4182,23 @@
         }
 
         function isSubscriptionCurrentlyValid() {
-            if (!state.subscription.active || !state.subscription.expiresAtMs) return false;
+            if (!state.subscription.active) return false;
+            if (state.subscription.isLifetime) return true;
+            if (!state.subscription.expiresAtMs) return false;
             return getServerNowMs() < state.subscription.expiresAtMs;
         }
 
         function checkAndEnforceSubscriptionExpiry() {
+            if (state.subscription.isLifetime && state.subscription.active) {
+                return true;
+            }
             if (state.subscription.active && state.subscription.expiresAtMs) {
                 if (getServerNowMs() >= state.subscription.expiresAtMs) {
                     const keepTrialClaimed = state.subscription.trialClaimed || hasAccountClaimedTrialInStorage(state.tgAccountId);
                     const keepTrialClaimedAt = state.subscription.trialClaimedAtMs;
 
                     state.subscription.active = false;
+                    state.subscription.isLifetime = false;
                     state.subscription.planId = null;
                     state.subscription.startedAtMs = null;
                     state.subscription.expiresAtMs = null;
@@ -4227,19 +4300,44 @@
                 const startFmt = state.subscription.startedAtMs
                     ? formatTimestampInSelectedTz(state.subscription.startedAtMs, true)
                     : null;
-                const endFmt = formatTimestampInSelectedTz(state.subscription.expiresAtMs, true);
-                const remainingMs = Math.max(0, state.subscription.expiresAtMs - getServerNowMs());
 
                 document.getElementById('audit-start-label').textContent = state.lang === 'ru' ? 'Старт подписки:' : 'Started at:';
                 document.getElementById('audit-end-label').textContent = state.lang === 'ru' ? 'Точное окончание:' : 'Expires at:';
                 document.getElementById('audit-left-label').textContent = state.lang === 'ru' ? 'Осталось (таймер):' : 'Time remaining:';
-
                 document.getElementById('audit-start-val').textContent = startFmt ? `${startFmt.datePart} ${startFmt.timePart}` : '—';
-                document.getElementById('audit-end-val').textContent = `${endFmt.datePart} ${endFmt.timePart} (${endFmt.tzBadge})`;
-                document.getElementById('audit-left-val').textContent = formatRemainingDuration(remainingMs, state.lang);
+
+                if (state.subscription.isLifetime) {
+                    document.getElementById('audit-end-val').textContent = state.lang === 'ru' ? 'Навсегда ∞' : 'Forever ∞';
+                    document.getElementById('audit-left-val').textContent = state.lang === 'ru' ? 'Бессрочно ∞' : 'Unlimited ∞';
+                } else {
+                    const endFmt = formatTimestampInSelectedTz(state.subscription.expiresAtMs, true);
+                    const remainingMs = Math.max(0, state.subscription.expiresAtMs - getServerNowMs());
+                    document.getElementById('audit-end-val').textContent = `${endFmt.datePart} ${endFmt.timePart} (${endFmt.tzBadge})`;
+                    document.getElementById('audit-left-val').textContent = formatRemainingDuration(remainingMs, state.lang);
+                }
             } else {
                 box.classList.add('hidden');
             }
+        }
+
+        function formatPlanShortLabel(planId, lang = state.lang) {
+            const labelsRu = { '1m': '30 дн.', '6m': '180 дн.', '12m': '360 дн.', 'lifetime': 'Навсегда' };
+            const labelsEn = { '1m': '30d', '6m': '180d', '12m': '360d', 'lifetime': 'Lifetime' };
+            const dict = lang === 'en' ? labelsEn : labelsRu;
+            return dict[planId] || planId;
+        }
+
+        function formatAllowedPlansText(allowedPlans, lang = state.lang) {
+            if (!Array.isArray(allowedPlans) || allowedPlans.length === 0) {
+                return lang === 'en' ? 'all plans' : 'все тарифы';
+            }
+            return allowedPlans.map(p => formatPlanShortLabel(p, lang)).join(', ');
+        }
+
+        function isPromoAllowedForPlan(promo, planKey) {
+            if (!promo) return false;
+            if (!Array.isArray(promo.allowedPlans) || promo.allowedPlans.length === 0) return true;
+            return promo.allowedPlans.includes(planKey);
         }
 
         function computeClientDiscountedStars(baseStars, discountPercent) {
@@ -4249,7 +4347,7 @@
             return Math.max(1, Math.round((baseStars * (100 - pct)) / 100));
         }
 
-        function mapPromoErrorMessage(code, fallbackMsg) {
+        function mapPromoErrorMessage(code, fallbackMsg, allowedPlans = null) {
             const isRu = state.lang === 'ru';
             const map = {
                 PROMO_INVALID: isRu ? 'Введите корректный промокод (3–32 символа).' : 'Enter a valid promo code (3-32 characters).',
@@ -4257,7 +4355,10 @@
                 PROMO_INACTIVE: isRu ? 'Промокод отключён.' : 'This promo code is inactive.',
                 PROMO_EXPIRED: isRu ? 'Срок действия промокода истёк.' : 'This promo code has expired.',
                 PROMO_EXHAUSTED: isRu ? 'Лимит активаций промокода исчерпан.' : 'Promo code usage limit reached.',
-                PROMO_ALREADY_USED: isRu ? 'Вы уже использовали этот промокод.' : 'You have already used this promo code.'
+                PROMO_ALREADY_USED: isRu ? 'Вы уже использовали этот промокод.' : 'You have already used this promo code.',
+                PROMO_PLAN_MISMATCH: isRu
+                    ? `Этот промокод действует только для: ${formatAllowedPlansText(allowedPlans, 'ru')}.`
+                    : `This promo code is only valid for: ${formatAllowedPlansText(allowedPlans, 'en')}.`
             };
             return map[code] || fallbackMsg || (isRu ? 'Не удалось применить промокод.' : 'Could not apply promo code.');
         }
@@ -4274,18 +4375,22 @@
                 return;
             }
             statusEl.textContent = message;
-            statusEl.className = type === 'success'
-                ? 'text-[11px] leading-snug text-emerald-400 font-semibold'
-                : 'text-[11px] leading-snug text-rose-400 font-medium';
+            if (type === 'success') {
+                statusEl.className = 'text-[11px] leading-snug text-emerald-400 font-semibold';
+            } else if (type === 'warn') {
+                statusEl.className = 'text-[11px] leading-snug text-amber-300 font-medium';
+            } else {
+                statusEl.className = 'text-[11px] leading-snug text-rose-400 font-medium';
+            }
         }
 
         function renderPromoPlanPrices() {
             const promo = state.activePromo;
-            ['1m', '6m', '12m'].forEach(k => {
+            PLAN_ORDER.forEach(k => {
                 const base = STARS_PLANS[k].stars;
                 const priceEl = document.getElementById(`plan-price-${k}`);
                 if (!priceEl) return;
-                if (!promo) {
+                if (!promo || !isPromoAllowedForPlan(promo, k)) {
                     priceEl.innerHTML = `<span>${base}</span> <span>⭐</span>`;
                     return;
                 }
@@ -4340,20 +4445,17 @@
                     state.activePromo = null;
                     renderPromoPlanPrices();
                     selectStarsPlan(state.selectedPlan);
-                    updatePromoStatusUi('error', mapPromoErrorMessage(result.code, result.error));
+                    updatePromoStatusUi('error', mapPromoErrorMessage(result.code, result.error, result.allowedPlans));
                     return;
                 }
 
                 state.activePromo = result.promo;
                 if (inputEl) inputEl.value = result.promo.code;
-                const msg = state.lang === 'ru'
-                    ? result.promo.discountPercent >= 100
-                        ? `✓ Промокод ${result.promo.code}: скидка 100% — выберите тариф и активируйте бесплатно!`
-                        : `✓ Промокод ${result.promo.code}: применена скидка -${result.promo.discountPercent}%`
-                    : result.promo.discountPercent >= 100
-                        ? `✓ Promo ${result.promo.code}: 100% off — pick a plan to activate for free!`
-                        : `✓ Promo ${result.promo.code}: -${result.promo.discountPercent}% discount applied`;
-                updatePromoStatusUi('success', msg);
+
+                if (!isPromoAllowedForPlan(result.promo, state.selectedPlan) && Array.isArray(result.promo.allowedPlans) && result.promo.allowedPlans.length > 0) {
+                    state.selectedPlan = result.promo.allowedPlans[0];
+                }
+
                 renderPromoPlanPrices();
                 selectStarsPlan(state.selectedPlan);
             } catch (err) {
@@ -4361,6 +4463,34 @@
             } finally {
                 if (applyBtn) applyBtn.disabled = false;
             }
+        }
+
+        function refreshActivePromoBannerForPlan(planKey) {
+            const promo = state.activePromo;
+            if (!promo) return;
+            const hasLimit = Array.isArray(promo.allowedPlans) && promo.allowedPlans.length > 0;
+            const applies = isPromoAllowedForPlan(promo, planKey);
+            const plansText = formatAllowedPlansText(promo.allowedPlans, state.lang);
+
+            if (!applies) {
+                const msg = state.lang === 'ru'
+                    ? `Промокод ${promo.code} (-${promo.discountPercent}%) действует только для: ${plansText}. На выбранный тариф скидка не распространяется.`
+                    : `Promo ${promo.code} (-${promo.discountPercent}%) only applies to: ${plansText}. Discount does not apply to this plan.`;
+                updatePromoStatusUi('warn', msg);
+                return;
+            }
+
+            const scopeHint = hasLimit
+                ? (state.lang === 'ru' ? ` (только для: ${plansText})` : ` (only for: ${plansText})`)
+                : '';
+            const msg = state.lang === 'ru'
+                ? promo.discountPercent >= 100
+                    ? `✓ Промокод ${promo.code}: скидка 100%${scopeHint} — можно активировать бесплатно!`
+                    : `✓ Промокод ${promo.code}: скидка -${promo.discountPercent}%${scopeHint}`
+                : promo.discountPercent >= 100
+                    ? `✓ Promo ${promo.code}: 100% off${scopeHint} — activate for free!`
+                    : `✓ Promo ${promo.code}: -${promo.discountPercent}% applied${scopeHint}`;
+            updatePromoStatusUi('success', msg);
         }
 
         function openStarsModal() {
@@ -4383,13 +4513,14 @@
         }
 
         function selectStarsPlan(planKey) {
+            if (!Object.hasOwn(STARS_PLANS, planKey)) planKey = '6m';
             state.selectedPlan = planKey;
             const t = I18N[state.lang];
-            const plans = ['1m', '6m', '12m'];
 
-            plans.forEach(k => {
+            PLAN_ORDER.forEach(k => {
                 const card = document.getElementById(`plan-card-${k}`);
                 const radio = document.getElementById(`plan-radio-${k}`);
+                if (!card || !radio) return;
                 if (k === planKey) {
                     card.className = "cursor-pointer rounded-2xl p-3.5 border-2 border-amber-400 bg-amber-500/10 transition flex items-center justify-between relative shadow-lg shadow-amber-500/10";
                     radio.className = "w-5 h-5 rounded-full border-2 border-amber-400 flex items-center justify-center";
@@ -4403,20 +4534,42 @@
 
             const chosen = STARS_PLANS[planKey];
             const promo = state.activePromo;
-            const finalStars = promo ? computeClientDiscountedStars(chosen.stars, promo.discountPercent) : chosen.stars;
+            const promoApplies = isPromoAllowedForPlan(promo, planKey);
+            if (promo) {
+                refreshActivePromoBannerForPlan(planKey);
+            }
+
+            const finalStars = promoApplies ? computeClientDiscountedStars(chosen.stars, promo.discountPercent) : chosen.stars;
             const currentDays = getSubscriptionRemainingDays();
             const addedDays = chosen.days;
-            const newTotalDays = currentDays + addedDays;
             const payBtnTextEl = document.getElementById('pay-stars-btn-text');
 
-            if (promo && finalStars === 0) {
+            if (promoApplies && finalStars === 0) {
+                const freeUnit = chosen.isLifetime
+                    ? (state.lang === 'ru' ? 'Навсегда ∞' : 'Lifetime ∞')
+                    : `+${formatDaysUnit(addedDays, state.lang)}`;
                 payBtnTextEl.textContent = state.lang === 'ru'
-                    ? `🎁 Активировать бесплатно (-100%, +${formatDaysUnit(addedDays, 'ru')})`
-                    : `🎁 Activate for Free (-100%, +${formatDaysUnit(addedDays, 'en')})`;
+                    ? `🎁 Активировать бесплатно (-100% • ${freeUnit})`
+                    : `🎁 Activate for Free (-100% • ${freeUnit})`;
                 return;
             }
 
-            const promoSuffix = promo ? ` (-${promo.discountPercent}%)` : '';
+            const promoSuffix = promoApplies ? ` (-${promo.discountPercent}%)` : '';
+            if (chosen.isLifetime) {
+                payBtnTextEl.textContent = state.lang === 'ru'
+                    ? `${t.payStarsBtnPrefix} ${finalStars} ⭐${promoSuffix} • PRO Навсегда ∞`
+                    : `${t.payStarsBtnPrefix} ${finalStars} ⭐${promoSuffix} • Lifetime PRO ∞`;
+                return;
+            }
+
+            if (state.subscription.isLifetime) {
+                payBtnTextEl.textContent = state.lang === 'ru'
+                    ? `PRO Навсегда уже активен ∞ (${finalStars} ⭐)`
+                    : `Lifetime PRO Already Active ∞ (${finalStars} ⭐)`;
+                return;
+            }
+
+            const newTotalDays = currentDays + addedDays;
             if (isSubscriptionCurrentlyValid() && currentDays > 0) {
                 const addText = formatDaysUnit(addedDays, state.lang);
                 const totalText = formatDaysUnit(newTotalDays, state.lang);
@@ -4430,7 +4583,7 @@
             }
         }
 
-        async function pollSubscriptionAfterPayment(prevExpiresAtMs) {
+        async function pollSubscriptionAfterPayment(prevExpiresAtMs, prevWasLifetime = false) {
             const initData = getTelegramInitData();
             if (!initData) return false;
             const delays = [350, 700, 1100, 1600, 2200];
@@ -4447,7 +4600,12 @@
                     const data = await response.json().catch(() => null);
                     if (data?.subscription) {
                         const sub = data.subscription;
-                        const updated = Boolean(sub.active && (sub.expiresAtMs || 0) > (prevExpiresAtMs || 0));
+                        const updated = Boolean(
+                            sub.active && (
+                                (sub.isLifetime && !prevWasLifetime) ||
+                                ((sub.expiresAtMs || 0) > (prevExpiresAtMs || 0))
+                            )
+                        );
                         if (updated) {
                             applyServerSubscription(sub);
                             return true;
@@ -4470,7 +4628,11 @@
                 return;
             }
 
-            if (state.activePromo?.discountPercent >= 100) {
+            const promo = state.activePromo;
+            const promoApplies = isPromoAllowedForPlan(promo, planKey);
+            const applicablePromoCode = promoApplies ? promo.code : '';
+
+            if (promoApplies && promo.discountPercent >= 100) {
                 const payBtn = document.getElementById('pay-stars-btn');
                 isCreatingInvoiceMutex = true;
                 if (payBtn) payBtn.disabled = true;
@@ -4483,7 +4645,7 @@
                         },
                         body: JSON.stringify({
                             action: 'redeem',
-                            promoCode: state.activePromo.code,
+                            promoCode: applicablePromoCode,
                             planId: planKey
                         })
                     });
@@ -4493,7 +4655,7 @@
                     }
                     const redeemData = await redeemResp.json().catch(() => ({}));
                     if (!redeemResp.ok || !redeemData.ok || !redeemData.subscription) {
-                        updatePromoStatusUi('error', mapPromoErrorMessage(redeemData.code, redeemData.error));
+                        updatePromoStatusUi('error', mapPromoErrorMessage(redeemData.code, redeemData.error, redeemData.allowedPlans));
                         return;
                     }
                     applyServerSubscription(redeemData.subscription);
@@ -4530,7 +4692,7 @@
                     body: JSON.stringify({
                         planId: planKey,
                         lang: state.lang,
-                        promoCode: state.activePromo?.code || ''
+                        promoCode: applicablePromoCode
                     })
                 });
 
@@ -4542,17 +4704,18 @@
                 const result = await response.json().catch(() => ({}));
                 if (!response.ok || !result.ok || typeof result.invoiceUrl !== 'string') {
                     if (result.code && result.code.startsWith('PROMO_')) {
-                        updatePromoStatusUi('error', mapPromoErrorMessage(result.code, result.error));
+                        updatePromoStatusUi('error', mapPromoErrorMessage(result.code, result.error, result.allowedPlans));
                     }
                     throw new Error(result.error || `Invoice failed (${response.status})`);
                 }
 
                 const prevExpiresAtMs = state.subscription.expiresAtMs || 0;
+                const prevWasLifetime = Boolean(state.subscription.isLifetime);
                 tg.openInvoice(result.invoiceUrl, async function(status) {
                     if (status === 'paid') {
                         clearActivePromoCode();
                         showToast("⏳", t.paymentProcessingToast, false);
-                        const confirmed = await pollSubscriptionAfterPayment(prevExpiresAtMs);
+                        const confirmed = await pollSubscriptionAfterPayment(prevExpiresAtMs, prevWasLifetime);
                         hideToast();
                         if (confirmed) {
                             triggerHaptic('success');
@@ -4661,21 +4824,39 @@
             }
 
             if (isSubscriptionCurrentlyValid()) {
-                const remainingDays = getSubscriptionRemainingDays();
-                const remainingDaysFormatted = formatDaysUnit(remainingDays, state.lang);
-                const expFormatted = formatTimestampInSelectedTz(state.subscription.expiresAtMs, false);
-
                 headerBadge.classList.remove('hidden');
-                headerStarsLabel.textContent = `PRO (${remainingDaysFormatted})`;
                 expiryBox.classList.remove('hidden');
-                expiryText.textContent = `${t.proActiveUntil} ${remainingDaysFormatted} (${t.proUntilWord} ${expFormatted.datePart})`;
-                bottomStatus.textContent = `${t.bottomSubStatusPro} • ${remainingDaysFormatted}`;
-                bottomHint.textContent = `${t.bottomSubHintPro} (${t.proUntilWord} ${expFormatted.datePart})`;
 
-                if (cumulativeText && cumulativeBadge) {
-                    cumulativeText.textContent = `${t.starsStackActivePrefix} ${remainingDaysFormatted}`;
-                    cumulativeBadge.textContent = remainingDaysFormatted;
-                    cumulativeBadge.classList.remove('hidden');
+                if (state.subscription.isLifetime) {
+                    const foreverText = state.lang === 'ru' ? 'Навсегда ∞' : 'Lifetime ∞';
+                    headerStarsLabel.textContent = 'PRO ∞';
+                    expiryText.textContent = state.lang === 'ru'
+                        ? 'Подписка PRO активна навсегда ∞'
+                        : 'Lifetime PRO active forever ∞';
+                    bottomStatus.textContent = `${t.bottomSubStatusPro} • ${foreverText}`;
+                    bottomHint.textContent = t.bottomSubHintPro;
+                    if (cumulativeText && cumulativeBadge) {
+                        cumulativeText.textContent = state.lang === 'ru'
+                            ? 'У вас активирован вечный PRO доступ'
+                            : 'Permanent Lifetime PRO is active';
+                        cumulativeBadge.textContent = '∞';
+                        cumulativeBadge.classList.remove('hidden');
+                    }
+                } else {
+                    const remainingDays = getSubscriptionRemainingDays();
+                    const remainingDaysFormatted = formatDaysUnit(remainingDays, state.lang);
+                    const expFormatted = formatTimestampInSelectedTz(state.subscription.expiresAtMs, false);
+
+                    headerStarsLabel.textContent = `PRO (${remainingDaysFormatted})`;
+                    expiryText.textContent = `${t.proActiveUntil} ${remainingDaysFormatted} (${t.proUntilWord} ${expFormatted.datePart})`;
+                    bottomStatus.textContent = `${t.bottomSubStatusPro} • ${remainingDaysFormatted}`;
+                    bottomHint.textContent = `${t.bottomSubHintPro} (${t.proUntilWord} ${expFormatted.datePart})`;
+
+                    if (cumulativeText && cumulativeBadge) {
+                        cumulativeText.textContent = `${t.starsStackActivePrefix} ${remainingDaysFormatted}`;
+                        cumulativeBadge.textContent = remainingDaysFormatted;
+                        cumulativeBadge.classList.remove('hidden');
+                    }
                 }
             } else {
                 headerBadge.classList.add('hidden');
@@ -6019,7 +6200,7 @@
                             <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/80 border border-slate-800 rounded-xl px-3 py-2">
                                 <div>
                                     <span class="font-bold text-white">${escapeHtml(who)}</span>
-                                    <span class="text-slate-500 ml-1.5 font-mono text-[10px]">${escapeHtml(p.planId)} (+${p.daysAdded}д)</span>
+                                    <span class="text-slate-500 ml-1.5 font-mono text-[10px]">${escapeHtml(p.planId)} (${p.planId === 'lifetime' ? '∞ Навсегда' : `+${p.daysAdded}д`})</span>
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <span class="font-bold text-amber-300">${p.starsAmount} ⭐</span>
@@ -6075,12 +6256,16 @@
                 card.className = 'bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5';
                 const limitText = p.maxUses === null ? `${p.usedCount} / ∞` : `${p.usedCount} / ${p.maxUses}`;
                 const expiryText = p.expiresAtMs ? `до ${formatAdminDate(p.expiresAtMs)}` : 'Бессрочно';
+                const plansScopeText = Array.isArray(p.allowedPlans) && p.allowedPlans.length > 0
+                    ? p.allowedPlans.map(pid => formatPlanShortLabel(pid, 'ru')).join(', ')
+                    : 'Все тарифы';
 
                 card.innerHTML = `
                     <div class="space-y-1">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="font-mono font-extrabold text-sm text-white">${escapeHtml(p.code)}</span>
                             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">-${p.discountPercent}%</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-500/20 text-violet-300 border border-violet-500/40">${escapeHtml(plansScopeText)}</span>
                             <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusClass}">${statusText}</span>
                         </div>
                         <div class="text-[11px] text-slate-400">
@@ -6130,6 +6315,8 @@
             const rawDurVal = (document.getElementById('admin-promo-duration-val')?.value || '').trim();
             const durUnit = Number(document.getElementById('admin-promo-duration-unit')?.value || 24);
             const durationHours = rawDurVal ? Number(rawDurVal) * durUnit : null;
+            const selectedPlans = PLAN_ORDER.filter(pid => document.getElementById(`admin-promo-plan-${pid}`)?.checked);
+            const allowedPlans = selectedPlans.length > 0 && selectedPlans.length < PLAN_ORDER.length ? selectedPlans : null;
 
             const btn = document.getElementById('admin-create-promo-btn');
             if (btn) btn.disabled = true;
@@ -6146,7 +6333,8 @@
                         code,
                         discountPercent,
                         maxUses: rawMaxUses ? Number(rawMaxUses) : null,
-                        durationHours
+                        durationHours,
+                        allowedPlans
                     })
                 });
                 const result = await resp.json().catch(() => ({}));
@@ -6156,6 +6344,10 @@
                 }
                 showToast('🎟', `Промокод ${result.promo.code} создан!`);
                 document.getElementById('admin-promo-code').value = '';
+                PLAN_ORDER.forEach(pid => {
+                    const cb = document.getElementById(`admin-promo-plan-${pid}`);
+                    if (cb) cb.checked = false;
+                });
                 await loadAdminDashboard();
             } catch (err) {
                 showToast('⚠️', err.message || 'Ошибка сети');
@@ -6313,7 +6505,9 @@
 
                 const badges = document.createElement('div');
                 badges.className = 'flex items-center gap-1 shrink-0';
-                if (u.isPro) {
+                if (u.isLifetime) {
+                    badges.innerHTML += `<span class="px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 text-[10px] font-bold">PRO ∞</span>`;
+                } else if (u.isPro) {
                     badges.innerHTML += `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">PRO</span>`;
                 } else if (u.trialClaimed) {
                     badges.innerHTML += `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">Триал</span>`;

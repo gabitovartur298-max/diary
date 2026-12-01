@@ -15,10 +15,12 @@ import { SCHEMA_PROBE_SQL, SCHEMA_STATEMENTS } from '../lib/db/schema-sql.js';
 import { mergeDiaryPayloads, sanitizeDiaryPayload } from '../lib/diary.js';
 import {
   DAY_MS,
+  STARS_PLANS,
   buildPaymentPayload,
   computeDiscountedStars,
   evaluatePromoEligibility,
   formatSubscriptionForClient,
+  normalizeAllowedPlans,
   normalizePromoCode,
   parsePaymentPayload,
   resolvePlanFromPayment
@@ -271,6 +273,7 @@ test('index.html inline script parses cleanly, runs without syntax/init errors, 
       contains(c) { return this._set.has(c); }
     },
     style: {},
+    get firstElementChild() { return this; },
     appendChild() {},
     addEventListener() {},
     setAttribute() {},
@@ -397,16 +400,49 @@ test('index.html inline script parses cleanly, runs without syntax/init errors, 
   assert.equal(elements.get('header-admin-btn').classList.contains('hidden'), false);
   assert.equal(context.computeClientDiscountedStars(50, 20), 40);
   assert.equal(context.computeClientDiscountedStars(50, 100), 0);
+
+  // 8. Lifetime subscription (3000 Stars) & plan-scoped promos on client
+  context.applyServerSubscription({
+    active: true,
+    isLifetime: true,
+    planId: 'lifetime',
+    trialClaimed: false,
+    startedAtMs: 1_700_000_000_000,
+    expiresAtMs: null
+  });
+  assert.equal(context.isSubscriptionCurrentlyValid(), true);
+  assert.equal(context.checkAndEnforceSubscriptionExpiry(), true);
+  assert.equal(context.isPromoAllowedForPlan({ allowedPlans: ['1m', '6m'] }, '6m'), true);
+  assert.equal(context.isPromoAllowedForPlan({ allowedPlans: ['1m', '6m'] }, 'lifetime'), false);
+  assert.equal(context.isPromoAllowedForPlan({ allowedPlans: null }, 'lifetime'), true);
 });
 
-test('promo code validation, discount pricing, and payment payload binding work securely', () => {
+test('promo code validation, discount pricing, lifetime plan, and payment payload binding work securely', () => {
+  assert.equal(STARS_PLANS.lifetime.stars, 3000);
+  assert.equal(STARS_PLANS.lifetime.isLifetime, true);
+  assert.equal(resolvePlanFromPayment('plan:lifetime:tg_1:2', 3000)?.id, 'lifetime');
+  const lifeSub = formatSubscriptionForClient({
+    isLifetime: true,
+    planId: 'lifetime',
+    trialClaimed: false,
+    startedAt: new Date(1_700_000_000_000),
+    expiresAt: null
+  });
+  assert.equal(lifeSub.active, true);
+  assert.equal(lifeSub.isLifetime, true);
+  assert.equal(lifeSub.expiresAtMs, null);
+
   assert.equal(normalizePromoCode(' spring_20 '), 'SPRING_20');
   assert.equal(normalizePromoCode('ab'), '');
   assert.equal(normalizePromoCode('<script>'), '');
+  assert.deepEqual(normalizeAllowedPlans(['6m', '1m', 'bad']), ['1m', '6m']);
+  assert.equal(normalizeAllowedPlans(['1m', '6m', '12m', 'lifetime']), null);
+  assert.equal(normalizeAllowedPlans([]), null);
 
   assert.equal(computeDiscountedStars(50, 20), 40);
   assert.equal(computeDiscountedStars(50, 99), 1);
   assert.equal(computeDiscountedStars(250, 100), 0);
+  assert.equal(computeDiscountedStars(3000, 30), 2100);
 
   const payload = buildPaymentPayload({ planId: '6m', userId: '6999149061', promoCode: 'spring20', ts: 1700000000 });
   assert.deepEqual(parsePaymentPayload(payload), { planId: '6m', promoCode: 'SPRING20' });
@@ -431,12 +467,27 @@ test('promo code validation, discount pricing, and payment payload binding work 
     evaluatePromoEligibility({ code: 'X', isActive: true, maxUses: 5, usedCount: 1 }, { alreadyRedeemed: true, nowMs }).code,
     'PROMO_ALREADY_USED'
   );
+  assert.equal(
+    evaluatePromoEligibility(
+      { code: 'ONLY6M', discountPercent: 30, allowedPlans: ['1m', '6m'], isActive: true },
+      { planId: '12m', nowMs }
+    ).code,
+    'PROMO_PLAN_MISMATCH'
+  );
+  assert.equal(
+    evaluatePromoEligibility(
+      { code: 'ONLY6M', discountPercent: 30, allowedPlans: ['1m', '6m'], isActive: true },
+      { planId: 'lifetime', nowMs }
+    ).code,
+    'PROMO_PLAN_MISMATCH'
+  );
   const ok = evaluatePromoEligibility(
-    { code: 'SAVE20', discountPercent: 20, maxUses: 10, usedCount: 3, durationHours: 48, expiresAt: new Date(nowMs + 3600000), isActive: true },
-    { nowMs }
+    { code: 'SAVE20', discountPercent: 20, maxUses: 10, usedCount: 3, durationHours: 48, allowedPlans: ['1m', '6m'], expiresAt: new Date(nowMs + 3600000), isActive: true },
+    { planId: '6m', nowMs }
   );
   assert.equal(ok.eligible, true);
   assert.equal(ok.promo.remainingUses, 7);
+  assert.deepEqual(ok.promo.allowedPlans, ['1m', '6m']);
 });
 
 test('admin helpers & DB schema SQL cover admin allowlists, conversion math, and required tables', () => {
@@ -462,5 +513,9 @@ test('admin helpers & DB schema SQL cover admin allowlists, conversion math, and
   ]) {
     assert.equal(sqlAll.includes(tableName), true, `Missing table DDL for ${tableName}`);
   }
+  assert.equal(sqlAll.includes('is_lifetime'), true);
+  assert.equal(sqlAll.includes('allowed_plans'), true);
+  assert.equal(SCHEMA_PROBE_SQL.includes('has_sub_lifetime'), true);
+  assert.equal(SCHEMA_PROBE_SQL.includes('has_promo_plans'), true);
   assert.equal(SCHEMA_PROBE_SQL.includes('promo_redemptions'), true);
 });

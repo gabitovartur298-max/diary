@@ -167,15 +167,19 @@ export default async function handler(req, res) {
       : 'Неверный тариф или сумма оплаты. Попробуйте открыть счёт заново.';
 
     if (query.currency === 'XTR') {
-      const { promoCode } = parsePaymentPayload(query.invoice_payload);
+      const { planId, promoCode } = parsePaymentPayload(query.invoice_payload);
       if (promoCode) {
         try {
           const accountId = query.from?.id ? `tg_${query.from.id}` : '';
-          const promoCheck = await checkPromoCodeForUser({ promoCode, userId: accountId });
+          const promoCheck = await checkPromoCodeForUser({ promoCode, userId: accountId, planId });
           if (!promoCheck.eligible) {
-            rejectReason = lang === 'en'
-              ? 'Promo code expired or reached its usage limit.'
-              : 'Промокод недействителен, истёк или исчерпан.';
+            rejectReason = promoCheck.code === 'PROMO_PLAN_MISMATCH'
+              ? (lang === 'en'
+                  ? 'This promo code does not apply to the selected subscription plan.'
+                  : 'Этот промокод не действует для выбранного тарифа.')
+              : (lang === 'en'
+                  ? 'Promo code expired or reached its usage limit.'
+                  : 'Промокод недействителен, истёк или исчерпан.');
           } else {
             plan = resolvePlanFromPayment(query.invoice_payload, query.total_amount, {
               expectedDiscountPercent: promoCheck.promo.discountPercent
@@ -284,7 +288,8 @@ export default async function handler(req, res) {
         userId: accountId,
         planId: plan.id,
         starsAmount: paidStars,
-        daysAdded: plan.days,
+        daysAdded: plan.days || 0,
+        isLifetime: Boolean(plan.isLifetime),
         invoicePayload: sp.invoice_payload,
         promoCode
       });
@@ -314,11 +319,18 @@ export default async function handler(req, res) {
 
       if (!result.duplicate && message.chat?.id) {
         const { lang, tzOffsetMinutes } = await getUserLocalePrefs(accountId, message.from?.language_code);
-        const expDate = formatExpiryInTz(result.subscription.expiresAtMs, tzOffsetMinutes, lang);
         const btnText = lang === 'en' ? 'Open Diary' : 'Открыть дневник';
-        const text = lang === 'en'
-          ? `⭐ Payment of ${paidStars} Stars succeeded!\nYour PRO subscription has been extended by ${plan.days} days (active until ${expDate}).\n\nOpen the diary — PDF export and exact timestamps are unlocked.`
-          : `⭐ Оплата ${paidStars} Stars прошла успешно!\nПодписка PRO продлена на ${plan.days} дн. (активна до ${expDate}).\n\nОткройте дневник — экспорт PDF и точное время уже доступны.`;
+        let text;
+        if (result.subscription.isLifetime) {
+          text = lang === 'en'
+            ? `⭐ Payment of ${paidStars} Stars succeeded!\nLifetime PRO ∞ has been unlocked permanently!\n\nOpen the diary — PDF export and exact timestamps are yours forever.`
+            : `⭐ Оплата ${paidStars} Stars прошла успешно!\nПодписка PRO Навсегда ∞ активирована!\n\nОткройте дневник — экспорт PDF и точное время открыты бессрочно.`;
+        } else {
+          const expDate = formatExpiryInTz(result.subscription.expiresAtMs, tzOffsetMinutes, lang);
+          text = lang === 'en'
+            ? `⭐ Payment of ${paidStars} Stars succeeded!\nYour PRO subscription has been extended by ${plan.days} days (active until ${expDate}).\n\nOpen the diary — PDF export and exact timestamps are unlocked.`
+            : `⭐ Оплата ${paidStars} Stars прошла успешно!\nПодписка PRO продлена на ${plan.days} дн. (активна до ${expDate}).\n\nОткройте дневник — экспорт PDF и точное время уже доступны.`;
+        }
         try {
           await callTelegramApi('sendMessage', {
             chat_id: message.chat.id,
@@ -363,11 +375,16 @@ export default async function handler(req, res) {
           ? await getUserLocalePrefs(targetAccountId, message.from?.language_code)
           : { lang: resolveLangFromCode(message.from?.language_code) };
         try {
+          const refundText = result.isLifetimeRevoked
+            ? (lang === 'en'
+                ? `Refund processed (${rp.total_amount || ''} Stars). Lifetime PRO access has been revoked.`
+                : `Возврат оплаты выполнен (${rp.total_amount || ''} Stars). Пожизненный доступ PRO отозван.`)
+            : (lang === 'en'
+                ? `Refund processed (${rp.total_amount || ''} Stars). ${result.daysDeducted} PRO days were deducted from your subscription.`
+                : `Возврат оплаты выполнен (${rp.total_amount || ''} Stars). С подписки PRO списано ${result.daysDeducted} дн.`);
           await callTelegramApi('sendMessage', {
             chat_id: message.chat.id,
-            text: lang === 'en'
-              ? `Refund processed (${rp.total_amount || ''} Stars). ${result.daysDeducted} PRO days were deducted from your subscription.`
-              : `Возврат оплаты выполнен (${rp.total_amount || ''} Stars). С подписки PRO списано ${result.daysDeducted} дн.`
+            text: refundText
           });
         } catch (notifyErr) {
           console.warn('[bot] Failed to send refund notice:', notifyErr);
