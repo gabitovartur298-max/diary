@@ -1325,8 +1325,7 @@
                 invoiceErrorToast: "Не удалось создать счёт Telegram Stars. Попробуйте позже.",
                 trialErrorToast: "Не удалось активировать пробный период. Проверьте подключение.",
                 syncAuthExpiredToast: "Сессия Telegram устарела (>24 ч). Переоткройте приложение для облачной синхронизации и PDF.",
-                freeOrderNotice: "В бесплатном режиме точное время скрыто, а записи перемешаны. Активируйте 3 дня бесплатно или PRO, чтобы видеть хронологию и выгружать PDF.",
-                freeOrderActionBtn: "Открыть 3 дня / PRO",
+                freeOrderNotice: "В бесплатном режиме точное время скрыто, а записи перемешаны.",
                 pdfBotChatUnavailableToast: "Откройте чат с ботом @SymptomMedBot и нажмите /start, чтобы бот мог прислать PDF.",
                 pdfProRequiredToast: "Для отправки PDF требуется активная подписка PRO или пробный период.",
                 pdfRateLimitToast: "Слишком много запросов PDF. Подождите минуту.",
@@ -1495,8 +1494,7 @@
                 invoiceErrorToast: "Could not create a Telegram Stars invoice. Please try again later.",
                 trialErrorToast: "Could not activate the free trial. Please check your connection.",
                 syncAuthExpiredToast: "Telegram session expired (>24h). Reopen the Mini App to resume cloud sync and PDF export.",
-                freeOrderNotice: "In free mode, exact timestamps are hidden and entries are shuffled. Activate the 3-day free trial or PRO for chronological order and PDF export.",
-                freeOrderActionBtn: "Unlock Trial / PRO",
+                freeOrderNotice: "In free mode, exact timestamps are hidden and entries are shuffled.",
                 pdfBotChatUnavailableToast: "Open @SymptomMedBot chat and press /start so the bot can send you PDF files.",
                 pdfProRequiredToast: "An active PRO subscription or free trial is required to export PDFs.",
                 pdfRateLimitToast: "Too many PDF requests. Please wait a minute.",
@@ -3856,17 +3854,11 @@
 
             if (!isPro) {
                 const notice = document.createElement('div');
-                notice.className = 'bg-amber-500/10 border border-amber-500/30 rounded-2xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs';
+                notice.className = 'bg-amber-500/10 border border-amber-500/30 rounded-2xl px-3.5 py-2.5 text-xs';
                 const noticeText = document.createElement('span');
-                noticeText.className = 'text-amber-200/90 leading-snug';
+                noticeText.className = 'text-amber-200/90 leading-snug block';
                 noticeText.textContent = t.freeOrderNotice;
-                const noticeBtn = document.createElement('button');
-                noticeBtn.type = 'button';
-                noticeBtn.className = 'px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] whitespace-nowrap shrink-0 transition active:scale-95';
-                noticeBtn.textContent = t.freeOrderActionBtn;
-                noticeBtn.addEventListener('click', openStarsModal);
                 notice.appendChild(noticeText);
-                notice.appendChild(noticeBtn);
                 container.appendChild(notice);
             }
 
